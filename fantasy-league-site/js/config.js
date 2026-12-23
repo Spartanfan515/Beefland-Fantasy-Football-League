@@ -76,18 +76,18 @@ const CONFIG = {
   standings2026: [
     // Note: Adam Schon renamed "Mass Laportations" to "Joshin Around"
     // between Week 1 and Week 2.
-    { team: "Njigba's in Paris", owner: "Adam Kahler", wins: 9, losses: 3, pf: 1573.28, pa: 1314.28 },
-    { team: "Zay it with Flowers", owner: "Zack Rollis", wins: 8, losses: 4, pf: 1627.68, pa: 1455.00 },
-    { team: "What ACL?", owner: "Zach Crook", wins: 8, losses: 4, pf: 1538.10, pa: 1332.94 },
-    { team: "Puka Bites Back", owner: "Austin Gauss", wins: 8, losses: 4, pf: 1513.64, pa: 1474.24 },
-    { team: "Gibbs Me Shelter", owner: "Evan Lamb", wins: 7, losses: 5, pf: 1488.72, pa: 1400.56 },
-    { team: "Geezers n' Beaters", owner: "Jon Hurlburt", wins: 7, losses: 5, pf: 1423.52, pa: 1482.66 },
-    { team: "Uncle Lamb's", owner: "Brent Hurlburt", wins: 5, losses: 7, pf: 1541.58, pa: 1587.68 },
-    { team: "White Men Can't Jump", owner: "Ben Schon", wins: 5, losses: 7, pf: 1276.20, pa: 1399.86 },
-    { team: "Love Her Big Judkins", owner: "Jack Callahan", wins: 4, losses: 8, pf: 1358.62, pa: 1358.94 },
-    { team: "Joshin Around", owner: "Adam Schon", wins: 4, losses: 8, pf: 1313.42, pa: 1490.04 },
-    { team: "Kareem in my Hunt", owner: "Blake Beachnau", wins: 4, losses: 8, pf: 1220.76, pa: 1404.66 },
-    { team: "Costa Rico", owner: "Jacob Ayriss", wins: 3, losses: 9, pf: 1325.18, pa: 1499.84 },
+    { team: "Njigba's in Paris", owner: "Adam Kahler", wins: 11, losses: 3, pf: 1780.80, pa: 1485.74 },
+    { team: "Zay it with Flowers", owner: "Zack Rollis", wins: 9, losses: 5, pf: 1877.16, pa: 1756.76 },
+    { team: "What ACL?", owner: "Zach Crook", wins: 9, losses: 5, pf: 1771.16, pa: 1575.70 },
+    { team: "Puka Bites Back", owner: "Austin Gauss", wins: 9, losses: 5, pf: 1702.60, pa: 1661.24 },
+    { team: "Gibbs Me Shelter", owner: "Evan Lamb", wins: 8, losses: 6, pf: 1682.88, pa: 1614.24 },
+    { team: "Geezers n' Beaters", owner: "Jon Hurlburt", wins: 8, losses: 6, pf: 1623.58, pa: 1752.42 },
+    { team: "Uncle Lamb's", owner: "Brent Hurlburt", wins: 6, losses: 8, pf: 1782.96, pa: 1744.82 },
+    { team: "Love Her Big Judkins", owner: "Jack Callahan", wins: 6, losses: 8, pf: 1656.06, pa: 1535.40 },
+    { team: "White Men Can't Jump", owner: "Ben Schon", wins: 6, losses: 8, pf: 1535.76, pa: 1623.68 },
+    { team: "Kareem in my Hunt", owner: "Blake Beachnau", wins: 5, losses: 9, pf: 1479.96, pa: 1624.12 },
+    { team: "Joshin Around", owner: "Adam Schon", wins: 4, losses: 10, pf: 1561.14, pa: 1760.24 },
+    { team: "Costa Rico", owner: "Jacob Ayriss", wins: 3, losses: 11, pf: 1505.46, pa: 1825.16 },
   ],
 
   /**
@@ -109,6 +109,8 @@ const CONFIG = {
     { week: 10, label: "Week 10", file: "newspapers/week-10-2026.html" },
     { week: 11, label: "Week 11", file: "newspapers/week-11-2026.html" },
     { week: 12, label: "Week 12", file: "newspapers/week-12-2026.html" },
+    { week: 13, label: "Week 13", file: "newspapers/week-13-2026.html" },
+    { week: 14, label: "Week 14", file: "newspapers/week-14-2026.html" },
   ],
 
   /**
@@ -134,6 +136,20 @@ const CONFIG = {
       completed: true,
       video: "https://drive.google.com/file/d/1V_H-CiYJlKT4Z7r9DkwErnchCPjAY10U/view",
       chugTimeSeconds: 10,
+    },
+    {
+      week: 14,
+      owner: "Evan Lamb",
+      team: "Gibbs Me Shelter",
+      player: "Jahmyr Gibbs",
+      completed: false,
+    },
+    {
+      week: 14,
+      owner: "Zach Crook",
+      team: "What ACL?",
+      player: "DeVonta Smith",
+      completed: false,
     },
     {
       week: 1,
@@ -309,7 +325,9 @@ const CONFIG = {
       owner: "Blake Beachnau",
       team: "Kareem in my Hunt",
       player: "Lamar Jackson",
-      completed: false,
+      completed: true,
+      video: "https://drive.google.com/file/d/13Dz3ejbBefI4nTO1VnL-MHkMejfKuf3a/view",
+      chugTimeSeconds: 14,
     },
     {
       week: 9,
@@ -334,7 +352,9 @@ const CONFIG = {
       owner: "Blake Beachnau",
       team: "Kareem in my Hunt",
       player: "Rachaad White",
-      completed: false,
+      completed: true,
+      video: "https://drive.google.com/file/d/1Oi9qRa3wqz_vutf5iSCCKo5V9wQMQtZJ/view",
+      chugTimeSeconds: 14,
     },
     {
       week: 11,
@@ -350,7 +370,8 @@ const CONFIG = {
       owner: "Jacob Ayriss",
       team: "Costa Rico",
       player: "Colston Loveland",
-      completed: false,
+      completed: true,
+      video: "https://drive.google.com/file/d/14yUOff5UayQkYv-9-aIr7qTi1vVVxx3U/view",
     },
   ],
 
@@ -406,7 +427,7 @@ const CONFIG = {
     {
       year: 2026,
       title: "The Carnivore Challenge",
-      loser: null,
+      loser: "Jacob Ayriss",
       summary:
         'The following declaration shall lay forth regulations for the 2026 Beefland Fantasy Football League punishment. The rulings must be strictly adhered to by thee who art in last place at the conclusion of the 2026 fantasy football regular season, henceforth referred to as "The Loser." Upon completion of the season, The Loser will be required to attempt the Carnivore Challenge at Meat BBQ in Lansing, MI: The Boss Logg (18 layers — pork, brisket, 2 burger patties, bacon, fries, gravy, cheddar, ‘merican, and pepper jack cheese, hot garlic sauce, jalapeños, and a sunny side up egg), 1 side, and a made-to-order mac and cheese with 2 toppings. Eating it all within 45 minutes relieves The Loser of the $55 bill, earns a T-shirt and a photo on the wall, and grants a moment of glory in a tumultuous season.',
       regulations: [
@@ -563,15 +584,16 @@ const CONFIG = {
     },
     {
       category: "Best Win %",
-      holder: "Jon Hurlburt",
-      team: "Geezers n' Beaters",
-      value: "58.3% (49-35)",
+      holder: "Jon Hurlburt & Jack Callahan",
+      team: "Geezers n' Beaters / Love Her Big Judkins",
+      value: "58.1% (50-36)",
+      note: "tied",
     },
     {
       category: "Highest Career PPG",
       holder: "Jack Callahan",
       team: "Love Her Big Judkins",
-      value: "127.9 PPG",
+      value: "128.4 PPG",
     },
     {
       category: "Best Regular Season",
