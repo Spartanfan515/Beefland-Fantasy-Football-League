@@ -69,7 +69,7 @@ const RECORDS = {
   "Austin Gauss": {
     years: [2022, 2023, 2024, 2025, 2026],
     regSeason: [40, 32],
-    playoff: [1, 2],
+    playoff: [1, 3],
     titles: [],
     careerPoints: 8602.92,
     ppg: 119.48,
@@ -170,7 +170,7 @@ const RECORDS = {
   "Evan Lamb": {
     years: [2021, 2022, 2023, 2024, 2025, 2026],
     regSeason: [42, 44],
-    playoff: [0, 1],
+    playoff: [1, 1],
     titles: [],
     careerPoints: 10157.62,
     ppg: 118.11,
@@ -230,7 +230,7 @@ const RECORDS = {
   "Jon Hurlburt": {
     years: [2021, 2022, 2023, 2024, 2025, 2026],
     regSeason: [50, 36],
-    playoff: [2, 2],
+    playoff: [3, 2],
     titles: [2023],
     careerPoints: 10709.26,
     ppg: 124.53,
@@ -250,13 +250,13 @@ const RECORDS = {
   "Zach Crook": {
     years: [2021, 2022, 2023, 2024, 2025, 2026],
     regSeason: [48, 38],
-    playoff: [2, 2],
+    playoff: [2, 3],
     titles: [],
     careerPoints: 10798.56,
     ppg: 125.56,
     bestPfSeason: { points: 1944.64, year: 2021 },
     weeklyHigh: { points: 211.2, year: 2021, week: 14 },
-    chugs: 13,
+    chugs: 14,
     bio: "Owns the single-game scoring record dating back to Beefland's very first season (211.20 points, Week 14, 2021) and just posted the best regular season of the current era in 2025 — the longest-tenured burst of pure firepower in the league.",
     draftSteal: {
       player: "Michael Wilson", pick: "R16.4", draftRank: "WR67",

@@ -47,7 +47,7 @@ const HEAD_TO_HEAD = {
       "Ben Schon": [6, 4],
       "Blake Beachnau": [4, 2],
       "Brent Hurlburt": [2, 4],
-      "Evan Lamb": [4, 5],
+      "Evan Lamb": [4, 6],
       "Jack Callahan": [2, 7],
       "Jacob Ayriss": [4, 5],
       "Jon Hurlburt": [3, 2],
@@ -96,7 +96,7 @@ const HEAD_TO_HEAD = {
     "Evan Lamb": {
       "Adam Kahler": [1, 3],
       "Adam Schon": [5, 2],
-      "Austin Gauss": [5, 4],
+      "Austin Gauss": [6, 4],
       "Ben Schon": [3, 10],
       "Blake Beachnau": [2, 1],
       "Brent Hurlburt": [7, 3],
@@ -142,7 +142,7 @@ const HEAD_TO_HEAD = {
       "Evan Lamb": [5, 4],
       "Jack Callahan": [7, 8],
       "Jacob Ayriss": [5, 4],
-      "Zach Crook": [8, 4],
+      "Zach Crook": [9, 4],
       "Zack Rollis": [5, 5],
     },
     "Zach Crook": {
@@ -155,7 +155,7 @@ const HEAD_TO_HEAD = {
       "Evan Lamb": [6, 3],
       "Jack Callahan": [3, 5],
       "Jacob Ayriss": [5, 5],
-      "Jon Hurlburt": [4, 8],
+      "Jon Hurlburt": [4, 9],
       "Zack Rollis": [6, 4],
     },
     "Zack Rollis": {

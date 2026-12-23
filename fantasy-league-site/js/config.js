@@ -111,6 +111,7 @@ const CONFIG = {
     { week: 12, label: "Week 12", file: "newspapers/week-12-2026.html" },
     { week: 13, label: "Week 13", file: "newspapers/week-13-2026.html" },
     { week: 14, label: "Week 14", file: "newspapers/week-14-2026.html" },
+    { week: 15, label: "Week 15", file: "newspapers/week-15-2026.html" },
   ],
 
   /**
@@ -149,7 +150,18 @@ const CONFIG = {
       owner: "Zach Crook",
       team: "What ACL?",
       player: "DeVonta Smith",
-      completed: false,
+      completed: true,
+      video: "https://drive.google.com/file/d/1nwCJNJ-PVzYOruRlOGGkcVJq3FXXoqX5/view",
+      chugTimeSeconds: 13,
+    },
+    {
+      week: 15,
+      owner: "Zach Crook",
+      team: "What ACL?",
+      player: "Drake London",
+      completed: true,
+      video: "https://drive.google.com/file/d/1nwCJNJ-PVzYOruRlOGGkcVJq3FXXoqX5/view",
+      chugTimeSeconds: 21,
     },
     {
       week: 1,
@@ -318,7 +330,9 @@ const CONFIG = {
       owner: "Zack Rollis",
       team: "Zay it with Flowers",
       player: "Zay Flowers",
-      completed: false,
+      completed: true,
+      video: "https://drive.google.com/file/d/1N_fRZEJOZ6pnKqsSqGDVcvh8mVXULdUf/view",
+      chugTimeSeconds: 13,
     },
     {
       week: 8,
