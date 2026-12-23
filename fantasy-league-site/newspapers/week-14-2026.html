@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Week 14 Recap — The Beefland Bulletin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="../css/newspaper.css" />
+<script>
+  // Loaded inside the 2026 Season page's Bulletin iframe with ?embed=1 —
+  // hide this page's own site header/nav/footer so readers don't see the
+  // whole site chrome twice (once around the page, once inside the frame).
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.write("<style>.site-header,.site-footer{display:none !important;} body{margin:0;}</style>");
+  }
+</script>
+<style>
+  /* ===== Week 14 end-of-season sections (self-contained, mobile-first) ===== */
+  .pf-note{font-family:"Libre Baskerville",Georgia,serif;font-size:.92rem;line-height:1.55;margin:0 0 14px;}
+  .pf-eyebrow-note{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;opacity:.8}
+  /* bracket */
+  .pf-bracket{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;align-items:stretch;margin:0 0 6px}
+  .pf-round{display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0}
+  .pf-round-title{font-family:"Special Elite","Courier New",monospace;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;border-bottom:2px solid #1a1a1a;padding-bottom:6px}
+  .pf-round-body{display:flex;flex-direction:column;justify-content:space-around;gap:16px}
+  .pf-match{position:relative;border:2px solid #1a1a1a;background:rgba(255,255,255,.35)}
+  .pf-round:not(:last-child) .pf-match::after{content:"";position:absolute;top:50%;left:100%;width:30px;border-top:2px solid #1a1a1a}
+  .pf-round:not(:first-child) .pf-match::before{content:"";position:absolute;top:50%;right:100%;width:30px;border-top:2px solid #1a1a1a}
+  .pf-slot{display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:58px}
+  .pf-slot + .pf-slot{border-top:1px solid #1a1a1a}
+  .pf-seed{flex:none;width:26px;height:26px;border-radius:50%;background:#1a1a1a;color:#eeece3;font-family:"Anton",Impact,sans-serif;font-size:.9rem;line-height:26px;text-align:center}
+  .pf-seed.is-tbd{background:transparent;color:#1a1a1a;border:1.5px dashed #1a1a1a}
+  .pf-slot-name{flex:1;min-width:0;display:flex;flex-direction:column}
+  .pf-slot-name strong{font-family:"Playfair Display",Georgia,serif;font-size:.98rem;line-height:1.15;overflow-wrap:anywhere}
+  .pf-slot-name small{font-family:"IBM Plex Mono",monospace;font-size:.7rem;opacity:.8;margin-top:2px}
+  .pf-slot-score{flex:none;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.9rem;min-width:34px;text-align:right}
+  .pf-slot.is-tbd .pf-slot-name strong{font-style:italic;font-weight:700;opacity:.75}
+  .pf-bye{font-family:"Special Elite","Courier New",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;flex:none;border:1.5px solid #1a1a1a;padding:2px 5px}
+  .pf-trophy{text-align:center;font-family:"Special Elite","Courier New",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+  /* standings table */
+  .pf-table-wrap{margin-top:6px}
+  .pf-table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+  .pf-table th{font-family:"Special Elite","Courier New",monospace;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;text-align:right;padding:6px 6px;border-bottom:2px solid #1a1a1a}
+  .pf-table th:first-child,.pf-table th:nth-child(2),.pf-table td:first-child,.pf-table td:nth-child(2){text-align:left}
+  .pf-table td{padding:6px;text-align:right;border-bottom:1px solid rgba(26,26,26,.35);vertical-align:top}
+  .pf-table td:nth-child(2) strong{font-family:"Playfair Display",Georgia,serif;font-size:.92rem;display:block;line-height:1.15}
+  .pf-table td:nth-child(2) span{font-size:.68rem;opacity:.8}
+  .pf-table tr.is-in td{background:rgba(26,26,26,.07)}
+  .pf-table tr.is-cut td{border-bottom:3px double #1a1a1a}
+  .pf-table tr.is-last td{background:rgba(26,26,26,.16);font-weight:600}
+  /* playoff team cards */
+  .pf-teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pf-team{border:2px solid #1a1a1a;padding:12px 12px 10px;min-width:0;background:rgba(255,255,255,.3)}
+  .pf-team-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .pf-team-head .pf-seed{width:34px;height:34px;line-height:34px;font-size:1.15rem}
+  .pf-team-title{min-width:0}
+  .pf-team-title strong{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:1.15rem;line-height:1.1;overflow-wrap:anywhere}
+  .pf-team-title span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;opacity:.85}
+  .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;margin:0 0 9px}
+  .pf-stats div{padding:5px 4px;text-align:center}
+  .pf-stats div + div{border-left:1px solid #1a1a1a}
+  .pf-stats b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.02em}
+  .pf-stats small{font-family:"IBM Plex Mono",monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;opacity:.8}
+  .pf-team p{font-family:"Libre Baskerville",Georgia,serif;font-size:.86rem;line-height:1.5;margin:0}
+  /* curse */
+  .curse-box{border:4px double #1a1a1a;padding:16px 16px 14px;background:rgba(26,26,26,.05)}
+  .curse-headline{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-style:italic;font-size:1.5rem;line-height:1.15;margin:0 0 4px}
+  .curse-sub{font-family:"Special Elite","Courier New",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;opacity:.85}
+  .curse-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #1a1a1a;margin:0 0 12px;background:rgba(255,255,255,.35)}
+  .curse-stats div{padding:8px 6px;text-align:center}
+  .curse-stats div + div{border-left:1px solid #1a1a1a}
+  .curse-stats b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:1.3rem}
+  .curse-stats small{font-family:"IBM Plex Mono",monospace;font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+  .curse-box p{font-family:"Libre Baskerville",Georgia,serif;font-size:.92rem;line-height:1.6;margin:0 0 10px}
+  .curse-box p:last-child{margin-bottom:0}
+  .curse-photo{float:right;width:96px;margin:0 0 8px 14px;border:2px solid #1a1a1a;filter:grayscale(1)}
+  .curse-photo img{display:block;width:100%;height:auto}
+  @media (max-width:760px){
+    .pf-bracket{grid-template-columns:1fr;gap:18px}
+    .pf-round:not(:last-child) .pf-match::after,.pf-round:not(:first-child) .pf-match::before{display:none}
+    .pf-round-body{gap:10px}
+    .pf-teams{grid-template-columns:1fr}
+    .curse-stats{grid-template-columns:1fr 1fr}
+    .curse-stats div:nth-child(3){border-left:0}
+    .curse-stats div:nth-child(n+3){border-top:1px solid #1a1a1a}
+    .curse-headline{font-size:1.3rem}
+    .curse-photo{width:80px}
+  }
+  @media (max-width:520px){
+    .pf-pa{display:none}
+    .pf-table{font-size:.74rem}
+    .pf-slot{padding:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="site-title" id="site-title">The <span>League</span></div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../season-2026.html" aria-current="page">2026 Season</a></li>
+        <li><a href="../managers.html">Managers</a></li>
+        <li><a href="../draft.html">Draft</a></li>
+        <li><a href="../trade-center.html">Trade Center</a></li>
+        <li><a href="../standings.html">Head-to-Head</a></li>
+        <li><a href="../recap.html">Recap</a></li>
+        <li><a href="../rules.html">Rules</a></li>
+        <li><a href="../punishments.html">Punishments</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="bulletin">
+
+  <div class="bulletin-masthead">
+    <div class="bulletin-kicker">
+      <span>Vol. 6, No. 14 &middot; Est. 2021</span>
+      <span>Price: One Chug</span>
+    </div>
+    <div class="bulletin-title">The Beefland <span>Bulletin</span></div>
+    <div class="bulletin-subtitle">
+      <span>Week 14 &middot; 2026 Season</span>
+      <span>Twelve Teams. Zero Mercy.</span>
+    </div>
+  </div>
+
+  <!-- ================= TEAM OF THE WEEK ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Team of the Week</h2>
+    </div>
+    <div class="totw-grid">
+      <div class="totw-card">
+        <div class="totw-manager-row">
+          <div class="totw-manager">Brent Hurlburt</div>
+        </div>
+        <div class="totw-team">Uncle Lamb's</div>
+        <div class="totw-score">172.96</div>
+        <div class="totw-score-label">Total Points &middot; League High</div>
+
+        <div class="totw-mvp">
+          <div class="bulletin-section-eyebrow">MVP of the Week</div>
+          <div class="totw-mvp-name">Chuba Hubbard &middot; RB &middot; CAR</div>
+          <ul class="totw-stat-list"><li><span>Fantasy Points</span><strong>41.50</strong></li><li><span>Rushing Yards</span><strong>174</strong></li><li><span>Rushing TDs</span><strong>3</strong></li><li><span>Receptions</span><strong>2</strong></li></ul>
+        </div>
+
+        <div class="totw-photo-frame">
+          <img src="../images/managers/brent-hurlburt.png" alt="Brent Hurlburt" onerror="var t=+this.dataset.t||0;if(t<3){this.dataset.t=t+1;var e=['png','jpg','jpeg','webp'];var m=this.src.match(/\.(\w+)$/)[1];this.src=this.src.replace(/\.\w+$/,'.'+e[(e.indexOf(m)+1)%4]);}" />
+        </div>
+      </div>
+
+      <div class="totw-body">
+        <p>
+          Brent Hurlburt's Uncle Lamb's closed the regular season with a league-high 172.96 and beat Costa Rico by 91.56, the biggest margin of the week, to finish 6-8. Chuba Hubbard did the most damage with 41.5 points on 174 rushing yards, three touchdowns and two catches for 21 yards in Carolina's 52-35 win over New Orleans. Chris Olave (29.6, 146 yards and a touchdown for the losing Saints), Amon-Ra St. Brown (25.2) and Travis Kelce (25.0) added to a quartet that scored 121.3 of the 172.96.
+        </p>
+        <p>
+          It was too little, too late. Uncle Lamb's finished with 1,782.96 points, the second-most in the league behind only Zack Rollis, but a 6-8 record left Brent two games out of the playoffs and 159.38 points ahead of the 6 seed, Geezers n' Beaters. The league average was 119.90, and Uncle Lamb's left just 23.3 on its bench.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLAYOFF BRACKET ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>The Playoff Bracket</h2>
+      <span class="bulletin-section-eyebrow">Six Teams &middot; Top Two Seeds Get a Bye</span>
+    </div>
+    <p class="pf-note">The regular season is over. Njigba's in Paris and Zay it with Flowers get a first-round bye, while the 3 seed meets the 6 seed and the 4 seed meets the 5 seed. This bracket will be updated every week of the playoffs.</p>
+    <div class="pf-bracket">
+      <div class="pf-round">
+        <div class="pf-round-title">Wild Card &middot; Week 15</div>
+        <div class="pf-round-body">
+          <div class="pf-match"><div class="pf-slot"><span class="pf-seed">4</span><div class="pf-slot-name"><strong>Puka Bites Back</strong><small>Austin Gauss &middot; 9-5</small></div><span class="pf-slot-score">&ndash;</span></div><div class="pf-slot"><span class="pf-seed">5</span><div class="pf-slot-name"><strong>Gibbs Me Shelter</strong><small>Evan Lamb &middot; 8-6</small></div><span class="pf-slot-score">&ndash;</span></div></div>
+          <div class="pf-match"><div class="pf-slot"><span class="pf-seed">3</span><div class="pf-slot-name"><strong>What ACL?</strong><small>Zach Crook &middot; 9-5</small></div><span class="pf-slot-score">&ndash;</span></div><div class="pf-slot"><span class="pf-seed">6</span><div class="pf-slot-name"><strong>Geezers n' Beaters</strong><small>Jon Hurlburt &middot; 8-6</small></div><span class="pf-slot-score">&ndash;</span></div></div>
+        </div>
+      </div>
+      <div class="pf-round">
+        <div class="pf-round-title">Semifinals &middot; Week 16</div>
+        <div class="pf-round-body">
+          <div class="pf-match"><div class="pf-slot"><span class="pf-seed">1</span><div class="pf-slot-name"><strong>Njigba's in Paris</strong><small>Adam Kahler &middot; 11-3</small></div><span class="pf-bye">Bye</span></div><div class="pf-slot is-tbd"><span class="pf-seed is-tbd">?</span><div class="pf-slot-name"><strong>Winner of 4 vs 5</strong><small>Wild Card winner</small></div><span class="pf-slot-score">&ndash;</span></div></div>
+          <div class="pf-match"><div class="pf-slot"><span class="pf-seed">2</span><div class="pf-slot-name"><strong>Zay it with Flowers</strong><small>Zack Rollis &middot; 9-5</small></div><span class="pf-bye">Bye</span></div><div class="pf-slot is-tbd"><span class="pf-seed is-tbd">?</span><div class="pf-slot-name"><strong>Winner of 3 vs 6</strong><small>Wild Card winner</small></div><span class="pf-slot-score">&ndash;</span></div></div>
+        </div>
+      </div>
+      <div class="pf-round">
+        <div class="pf-round-title">Championship &middot; Week 17</div>
+        <div class="pf-round-body">
+          <div class="pf-match"><div class="pf-slot is-tbd"><span class="pf-seed is-tbd">?</span><div class="pf-slot-name"><strong>Semifinal winner</strong><small>Top half</small></div><span class="pf-slot-score">&ndash;</span></div><div class="pf-slot is-tbd"><span class="pf-seed is-tbd">?</span><div class="pf-slot-name"><strong>Semifinal winner</strong><small>Bottom half</small></div><span class="pf-slot-score">&ndash;</span></div></div>
+        </div>
+        <div class="pf-trophy" style="grid-row:3">&#9733; Beefland Champion &#9733;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL STANDINGS ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Final Regular-Season Standings</h2>
+      <span class="bulletin-section-eyebrow">Ties Broken by Points For</span>
+    </div>
+    <p class="pf-note">Three teams finished 9-5, so points scored decided seeds 2 through 4: Zay it with Flowers (1,877.16), What ACL? (1,771.16) and Puka Bites Back (1,702.60). Jacob Ayriss's Costa Rico finished last at 3-11.</p>
+    <div class="pf-table-wrap">
+    <table class="pf-table">
+      <thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th class="pf-pa">PA</th></tr></thead>
+      <tbody>
+        <tr class="is-in"><td>1</td><td><strong>Njigba's in Paris</strong><span>Adam Kahler</span></td><td>11-3</td><td>1,780.80</td><td class="pf-pa">1,485.74</td></tr>
+        <tr class="is-in"><td>2</td><td><strong>Zay it with Flowers</strong><span>Zack Rollis</span></td><td>9-5</td><td>1,877.16</td><td class="pf-pa">1,756.76</td></tr>
+        <tr class="is-in"><td>3</td><td><strong>What ACL?</strong><span>Zach Crook</span></td><td>9-5</td><td>1,771.16</td><td class="pf-pa">1,575.70</td></tr>
+        <tr class="is-in"><td>4</td><td><strong>Puka Bites Back</strong><span>Austin Gauss</span></td><td>9-5</td><td>1,702.60</td><td class="pf-pa">1,661.24</td></tr>
+        <tr class="is-in"><td>5</td><td><strong>Gibbs Me Shelter</strong><span>Evan Lamb</span></td><td>8-6</td><td>1,682.88</td><td class="pf-pa">1,614.24</td></tr>
+        <tr class="is-in is-cut"><td>6</td><td><strong>Geezers n' Beaters</strong><span>Jon Hurlburt</span></td><td>8-6</td><td>1,623.58</td><td class="pf-pa">1,752.42</td></tr>
+        <tr><td>7</td><td><strong>Uncle Lamb's</strong><span>Brent Hurlburt</span></td><td>6-8</td><td>1,782.96</td><td class="pf-pa">1,744.82</td></tr>
+        <tr><td>8</td><td><strong>Love Her Big Judkins</strong><span>Jack Callahan</span></td><td>6-8</td><td>1,656.06</td><td class="pf-pa">1,535.40</td></tr>
+        <tr><td>9</td><td><strong>White Men Can't Jump</strong><span>Ben Schon</span></td><td>6-8</td><td>1,535.76</td><td class="pf-pa">1,623.68</td></tr>
+        <tr><td>10</td><td><strong>Kareem in my Hunt</strong><span>Blake Beachnau</span></td><td>5-9</td><td>1,479.96</td><td class="pf-pa">1,624.12</td></tr>
+        <tr><td>11</td><td><strong>Joshin Around</strong><span>Adam Schon</span></td><td>4-10</td><td>1,561.14</td><td class="pf-pa">1,760.24</td></tr>
+        <tr class="is-last"><td>12</td><td><strong>Costa Rico</strong><span>Jacob Ayriss</span></td><td>3-11</td><td>1,505.46</td><td class="pf-pa">1,825.16</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ================= ROAD TO THE PLAYOFFS ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Road to the Playoffs</h2>
+      <span class="bulletin-section-eyebrow">How Each Team Got There</span>
+    </div>
+    <div class="pf-teams">
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">1</span><div class="pf-team-title"><strong>Njigba's in Paris</strong><span>Adam Kahler</span></div></div>
+        <div class="pf-stats"><div><b>11-3</b><small>Record</small></div><div><b>1,780.80</b><small>Points For</small></div><div><b>1,485.74</b><small>Points Against</small></div></div>
+        <p>The best record came from the best defense of the schedule: Njigba's in Paris allowed 1,485.74 points, the fewest in the league. It went 8-2 over the last ten weeks, with back-to-back Team of the Week honors in Weeks 7 and 8 (a 193.68 in Week 8) and Jaxon Smith-Njigba's 49.1-point, three-touchdown finale sealing the top seed.</p>
+      </div>
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">2</span><div class="pf-team-title"><strong>Zay it with Flowers</strong><span>Zack Rollis</span></div></div>
+        <div class="pf-stats"><div><b>9-5</b><small>Record</small></div><div><b>1,877.16</b><small>Points For</small></div><div><b>1,756.76</b><small>Points Against</small></div></div>
+        <p>No team scored more. Zack Rollis led the league in points for and averaged 133.0 over Weeks 5 to 14, the best mark of any team, with Team of the Week honors in Weeks 4 and 5 and a 167.0 in Week 10. A bad-luck schedule (the third-most points allowed) kept the record at 9-5, but the points total won the tiebreaker and a bye.</p>
+      </div>
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">3</span><div class="pf-team-title"><strong>What ACL?</strong><span>Zach Crook</span></div></div>
+        <div class="pf-stats"><div><b>9-5</b><small>Record</small></div><div><b>1,771.16</b><small>Points For</small></div><div><b>1,575.70</b><small>Points Against</small></div></div>
+        <p>The ceiling belonged to Zach Crook. What ACL? posted the highest score of the season, 195.72 in Week 10, then added a 189.04 in Week 12 behind DeVonta Smith's 54.0-point Thanksgiving, to go with Team of the Week finishes in Weeks 3, 10 and 12. Its 1,575.70 points allowed was the third-fewest in the league.</p>
+      </div>
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">4</span><div class="pf-team-title"><strong>Puka Bites Back</strong><span>Austin Gauss</span></div></div>
+        <div class="pf-stats"><div><b>9-5</b><small>Record</small></div><div><b>1,702.60</b><small>Points For</small></div><div><b>1,661.24</b><small>Points Against</small></div></div>
+        <p>Austin Gauss built the record early, winning Weeks 5, 6 and 7 and taking Team of the Week honors in Weeks 6 and 9 (a 161.56 in Week 9). A tidy lineup did the rest: Puka Bites Back averaged just 23.5 bench points over the last ten weeks, the fewest in the league, so almost everything it scored came from starters.</p>
+      </div>
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">5</span><div class="pf-team-title"><strong>Gibbs Me Shelter</strong><span>Evan Lamb</span></div></div>
+        <div class="pf-stats"><div><b>8-6</b><small>Record</small></div><div><b>1,682.88</b><small>Points For</small></div><div><b>1,614.24</b><small>Points Against</small></div></div>
+        <p>Evan Lamb's team peaked at the right time. Gibbs Me Shelter scored 192.78 in Week 10, the third-highest score of the season, and won four straight from Weeks 10 to 13, including Jahmyr Gibbs' 57.2-point Thanksgiving. Its 1,614.24 points allowed was the fourth-fewest in the league.</p>
+      </div>
+      <div class="pf-team">
+        <div class="pf-team-head"><span class="pf-seed">6</span><div class="pf-team-title"><strong>Geezers n' Beaters</strong><span>Jon Hurlburt</span></div></div>
+        <div class="pf-stats"><div><b>8-6</b><small>Record</small></div><div><b>1,623.58</b><small>Points For</small></div><div><b>1,752.42</b><small>Points Against</small></div></div>
+        <p>The last team in, and the only playoff team outscored by its opponents (by 128.84 points). Jon Hurlburt's Geezers n' Beaters won with timely results, including a 124.94-107.20 win over White Men Can't Jump in Week 14 behind Jameson Williams' 33.5 points. Uncle Lamb's scored 159.38 more points and still missed by two games.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE CURSE ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>The Curse Lives On!</h2>
+      <span class="bulletin-section-eyebrow">Last Place &middot; The Carnivore Challenge</span>
+    </div>
+    <div class="curse-box">
+      <div class="curse-photo"><img src="../images/managers/jacob-ayriss.jpg" alt="Jacob Ayriss" onerror="var t=+this.dataset.t||0;if(t<3){this.dataset.t=t+1;var e=['png','jpg','jpeg','webp'];var m=this.src.match(/\.(\w+)$/)[1];this.src=this.src.replace(/\.\w+$/,'.'+e[(e.indexOf(m)+1)%4]);}" /></div>
+      <p class="curse-headline">Reigning Champ Jacob Ayriss Finishes Dead Last</p>
+      <p class="curse-sub">Costa Rico &middot; 3-11</p>
+      <div class="curse-stats">
+        <div><b>3-11</b><small>Record</small></div>
+        <div><b>11th</b><small>Points For (1,505.46)</small></div>
+        <div><b>Most</b><small>Points Against (1,825.16)</small></div>
+        <div><b>2-8</b><small>Weeks 5&ndash;14</small></div>
+      </div>
+      <p>
+        Jacob Ayriss won the 2025 title as the No. 6 seed, and his title defense was a disaster. Costa Rico scored 1,505.46 points, second-fewest in the league, while giving up 1,825.16, the most. Over the last ten weeks it went 2-8 and never topped 140 (its best was 139.44 in Week 9). In Week 13 the bench outscored the starters (99.38 to 98.88), and the season ended with an 81.40 against Uncle Lamb's, a 91.56-point loss. Add four chugs owed this season, tied with Adam Schon for the league lead, and last place was his by a full game over Joshin Around (4-10).
+      </p>
+      <p>
+        The curse that follows the champion continues: Adam Kahler won in 2024 and finished last in 2025, and now Ayriss has gone from champion to cellar dweller. His punishment is the Carnivore Challenge at Meat BBQ in Lansing, Michigan: The Boss Logg (an 18-layer monster), a side and made-to-order mac and cheese, all in 45 minutes, before the 2027 draft.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MATCHUP GRAPHIC ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Week 14 Results</h2>
+    </div>
+    <div class="scoreboard-grid">
+      <div class="score-card">
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Zay it with Flowers</div><div class="score-row-manager">Zack Rollis</div></div>
+          <div class="score-row-pts">140.18</div>
+        </div>
+        <div class="score-row">
+          <div><div class="score-row-team">Joshin Around</div><div class="score-row-manager">Adam Schon</div></div>
+          <div class="score-row-pts">136.74</div>
+        </div>
+        <div class="score-card-margin">Margin: 3.44 &middot; Closest Game of the Week</div>
+      </div>
+      <div class="score-card">
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Puka Bites Back</div><div class="score-row-manager">Austin Gauss</div></div>
+          <div class="score-row-pts">110.16</div>
+        </div>
+        <div class="score-row">
+          <div><div class="score-row-team">Kareem in my Hunt</div><div class="score-row-manager">Blake Beachnau</div></div>
+          <div class="score-row-pts">94.18</div>
+        </div>
+        <div class="score-card-margin">Margin: 15.98</div>
+      </div>
+      <div class="score-card">
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Geezers n' Beaters</div><div class="score-row-manager">Jon Hurlburt</div></div>
+          <div class="score-row-pts">124.94</div>
+        </div>
+        <div class="score-row">
+          <div><div class="score-row-team">White Men Can't Jump</div><div class="score-row-manager">Ben Schon</div></div>
+          <div class="score-row-pts">107.20</div>
+        </div>
+        <div class="score-card-margin">Margin: 17.74</div>
+      </div>
+      <div class="score-card">
+        <div class="score-row">
+          <div><div class="score-row-team">What ACL?</div><div class="score-row-manager">Zach Crook</div></div>
+          <div class="score-row-pts">103.04</div>
+        </div>
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Njigba's in Paris</div><div class="score-row-manager">Adam Kahler</div></div>
+          <div class="score-row-pts">131.78</div>
+        </div>
+        <div class="score-card-margin">Margin: 28.74</div>
+      </div>
+      <div class="score-card">
+        <div class="score-row">
+          <div><div class="score-row-team">Gibbs Me Shelter</div><div class="score-row-manager">Evan Lamb</div></div>
+          <div class="score-row-pts">101.34</div>
+        </div>
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Love Her Big Judkins</div><div class="score-row-manager">Jack Callahan</div></div>
+          <div class="score-row-pts">134.88</div>
+        </div>
+        <div class="score-card-margin">Margin: 33.54</div>
+      </div>
+      <div class="score-card">
+        <div class="score-row">
+          <div><div class="score-row-team">Costa Rico</div><div class="score-row-manager">Jacob Ayriss</div></div>
+          <div class="score-row-pts">81.40</div>
+        </div>
+        <div class="score-row is-winner">
+          <div><div class="score-row-team">Uncle Lamb's</div><div class="score-row-manager">Brent Hurlburt</div></div>
+          <div class="score-row-pts">172.96</div>
+        </div>
+        <div class="score-card-margin">Margin: 91.56 &middot; Blowout of the Week</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MOST WANTED ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Most Wanted</h2>
+      <span class="bulletin-section-eyebrow">Chug Clause Violators &mdash; League Rule, Sec. "Other"</span>
+    </div>
+    <div class="miracle-list" style="margin-bottom:14px">
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Chug Tracker Update</div>
+          <div class="miracle-vs-proj">Blake 14s + 14s &middot; Jacob</div>
+        </div>
+        <p class="miracle-note">
+          Blake Beachnau has completed both of his owed chugs, Week 8 and Week 11, in 14 seconds each. Jacob Ayriss has also completed his Week 12 chug. All three videos are in the Chugs folder and linked on the Chug Tracker.
+        </p>
+      </div>
+    </div>
+    <div class="wanted-grid">
+
+      <div class="wanted-poster">
+        <div class="wanted-heading">Wanted</div>
+        <div class="wanted-photo-wrap">
+          <img class="wanted-photo" src="../images/managers/evan-lamb.png" alt="Evan Lamb" onerror="var t=+this.dataset.t||0;if(t<3){this.dataset.t=t+1;var e=['png','jpg','jpeg','webp'];var m=this.src.match(/\.(\w+)$/)[1];this.src=this.src.replace(/\.\w+$/,'.'+e[(e.indexOf(m)+1)%4]);}" />
+        </div>
+        <div class="wanted-sign-wrap">
+          <svg class="wanted-hand" style="float:left; margin-left:8px;" viewBox="0 0 34 30" fill="none"><path d="M4 24c0-6 2-10 2-14 0-2 2-3 3-1 1-2 3-2 4 0 1-2 3-1 3 1 1-1 3-1 3 1 4 1 5 5 5 9 0 3-2 6-6 6H10c-3 0-6-1-6-2z" fill="#eeece3" stroke="#1a1a1a" stroke-width="1.2"/></svg>
+          <svg class="wanted-hand" style="float:right; margin-right:8px;" viewBox="0 0 34 30" fill="none"><path d="M30 24c0-6-2-10-2-14 0-2-2-3-3-1-1-2-3-2-4 0-1-2-3-1-3 1-1-1-3-1-3 1-4 1-5 5-5 9 0 3 2 6 6 6h10c3 0 6-1 6-2z" fill="#eeece3" stroke="#1a1a1a" stroke-width="1.2"/></svg>
+          <div class="wanted-sign">
+            <span class="wanted-sign-player">Jahmyr Gibbs</span>
+          </div>
+        </div>
+        <div class="wanted-name">Evan Lamb</div>
+        <div class="wanted-team">Gibbs Me Shelter</div>
+        <div class="wanted-caption">
+          Gibbs, Evan Lamb's starting running back, was inactive for Detroit's win over Tennessee with a low ankle sprain suffered late in Week 13, the first game he has missed this season, and finished with 0.0 points. Gibbs Me Shelter (101.34) lost to Love Her Big Judkins by 33.54 and finished 8-6 as the No. 5 seed, with Bhayshul Tuten (13.9) and Cade Otton (21.5) on the bench. The chug is due before the 1:00 PM Sunday games in Week 15.
+        </div>
+      </div>
+
+      <div class="wanted-poster">
+        <div class="wanted-heading">Wanted</div>
+        <div class="wanted-photo-wrap">
+          <img class="wanted-photo" src="../images/managers/zach-crook.png" alt="Zach Crook" onerror="var t=+this.dataset.t||0;if(t<3){this.dataset.t=t+1;var e=['png','jpg','jpeg','webp'];var m=this.src.match(/\.(\w+)$/)[1];this.src=this.src.replace(/\.\w+$/,'.'+e[(e.indexOf(m)+1)%4]);}" />
+        </div>
+        <div class="wanted-sign-wrap">
+          <svg class="wanted-hand" style="float:left; margin-left:8px;" viewBox="0 0 34 30" fill="none"><path d="M4 24c0-6 2-10 2-14 0-2 2-3 3-1 1-2 3-2 4 0 1-2 3-1 3 1 1-1 3-1 3 1 4 1 5 5 5 9 0 3-2 6-6 6H10c-3 0-6-1-6-2z" fill="#eeece3" stroke="#1a1a1a" stroke-width="1.2"/></svg>
+          <svg class="wanted-hand" style="float:right; margin-right:8px;" viewBox="0 0 34 30" fill="none"><path d="M30 24c0-6-2-10-2-14 0-2-2-3-3-1-1-2-3-2-4 0-1-2-3-1-3 1-1-1-3-1-3 1-4 1-5 5-5 9 0 3 2 6 6 6h10c3 0 6-1 6-2z" fill="#eeece3" stroke="#1a1a1a" stroke-width="1.2"/></svg>
+          <div class="wanted-sign">
+            <span class="wanted-sign-player">DeVonta Smith</span>
+          </div>
+        </div>
+        <div class="wanted-name">Zach Crook</div>
+        <div class="wanted-team">What ACL?</div>
+        <div class="wanted-caption">
+          Smith, Zach Crook's flex, was held without a catch on four targets in Philadelphia's 27-0 loss at Indianapolis, where fill-in quarterback Joe Milton III had 10 completions and 50 net passing yards. It was the same Smith who scored 54.0 points two weeks earlier. What ACL? (103.04) lost to Njigba's in Paris by 28.74 and finished 9-5 as the No. 3 seed, with Jakobi Meyers (23.8) on the bench. The chug is due before the 1:00 PM Sunday games in Week 15.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MOST VALUABLE PLAYERS ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Most Valuable Players</h2>
+    </div>
+    <div class="miracle-list">
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Jaxon Smith-Njigba &middot; WR &middot; SEA</div>
+          <div class="miracle-vs-proj">7 Rec &middot; 171 Yds &middot; 3 TD</div>
+        </div>
+        <p class="miracle-note">
+          Started for Adam Kahler's Njigba's in Paris and scored a league-high 49.1 points on touchdown catches of 11, 18 and 89 yards in Seattle's 38-10 win over the Giants, with six catches, 154 yards and all three scores in the second half. Njigba's in Paris beat What ACL? 131.78 to 103.04 to finish 11-3 and take the No. 1 seed.
+        </p>
+      </div>
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Chuba Hubbard &middot; RB &middot; CAR</div>
+          <div class="miracle-vs-proj">174 Rush Yds &middot; 3 TD</div>
+        </div>
+        <p class="miracle-note">
+          Started for Brent Hurlburt's Uncle Lamb's and scored 41.5 points, the second-highest individual score of the week, in Carolina's 52-35 win over New Orleans. The 52 points tied the Panthers' franchise record. Hubbard also caught two passes for 21 yards.
+        </p>
+      </div>
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Josh Allen &middot; QB &middot; BUF</div>
+          <div class="miracle-vs-proj">28/34 &middot; 256 Yds &middot; 4 TD</div>
+        </div>
+        <p class="miracle-note">
+          Started for Adam Schon's Joshin Around and scored 35.14 points as Buffalo came back from 17 down to beat Green Bay 40-37, with a game-winning one-yard sneak with 21 seconds left. Joshin Around still lost to Zay it with Flowers by 3.44, the closest game of the week.
+        </p>
+      </div>
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Jameson Williams &middot; WR &middot; DET</div>
+          <div class="miracle-vs-proj">6 Rec &middot; 132 Yds &middot; 2 TD</div>
+        </div>
+        <p class="miracle-note">
+          Started for Jon Hurlburt's Geezers n' Beaters and scored 33.5 points on a receiving touchdown and a three-yard rushing touchdown in Detroit's 31-24 win over Tennessee. Geezers n' Beaters beat White Men Can't Jump 124.94 to 107.20 to finish 8-6 as the No. 6 seed.
+        </p>
+      </div>
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Chris Olave &middot; WR &middot; NO</div>
+          <div class="miracle-vs-proj">7 Rec &middot; 146 Yds &middot; 1 TD</div>
+        </div>
+        <p class="miracle-note">
+          Started for Brent Hurlburt's Uncle Lamb's and scored 29.6 points in a 52-35 loss to Carolina. Brent Hurlburt had both Olave and Hubbard in the same game, a 71.1-point combined haul from a Saints-Panthers shootout.
+        </p>
+      </div>
+      <div class="miracle-card">
+        <div class="miracle-head">
+          <div class="miracle-player">Kyle Monangai &middot; RB &middot; Bench</div>
+          <div class="miracle-vs-proj">16.2 Pts</div>
+        </div>
+        <p class="miracle-note">
+          Monangai scored 16.2 points on Adam Schon's bench while Saquon Barkley (6.1) started at running back. Swapping them would have turned Joshin Around's 3.44-point loss to Zay it with Flowers into a 6.66-point win.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INJURY RECAP ================= -->
+  <section class="bulletin-section">
+    <div class="bulletin-section-head">
+      <h2>Injury Recap</h2>
+    </div>
+    <div class="injury-list">
+      <div class="injury-card">
+        <div class="injury-status">ANKLE &middot; Inactive</div>
+        <div>
+          <p class="injury-player">Jahmyr Gibbs</p>
+          <p class="injury-meta">RB &middot; DET &middot; Started by Gibbs Me Shelter (Evan Lamb)</p>
+          <p class="injury-note">
+            Gibbs was ruled out before kickoff with a low ankle sprain he suffered in Week 13 at Atlanta, the first game he has missed this season. Sione Vaki was expected to take over as Detroit's lead back, and Gibbs' 0.0 earned Lamb a chug.
+          </p>
+        </div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-status">RIBS &amp; NECK &middot; Ruled Out</div>
+        <div>
+          <p class="injury-player">Sione Vaki</p>
+          <p class="injury-meta">RB &middot; DET &middot; Started by White Men Can't Jump (Ben Schon)</p>
+          <p class="injury-note">
+            Vaki, who stepped in for the injured Gibbs, went to the locker room after going down awkwardly and was ruled out with rib and neck injuries. He had 6.4 points in the flex slot for Ben Schon, whose White Men Can't Jump lost to Geezers n' Beaters 124.94 to 107.20.
+          </p>
+        </div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-status">CONCUSSION &middot; Ruled Out</div>
+        <div>
+          <p class="injury-player">Denzel Boston</p>
+          <p class="injury-meta">WR &middot; CLE &middot; Started by Njigba's in Paris (Adam Kahler)</p>
+          <p class="injury-note">
+            Boston suffered a concussion and was ruled out of Cleveland's win over Atlanta after two catches on two targets for 12 yards (3.2 points). He is in the league's concussion protocol, and Njigba's in Paris still beat What ACL? 131.78 to 103.04.
+          </p>
+        </div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-status">ACHILLES &middot; Played Through</div>
+        <div>
+          <p class="injury-player">Mike Evans</p>
+          <p class="injury-meta">WR &middot; SF &middot; Started by Kareem in my Hunt (Blake Beachnau)</p>
+          <p class="injury-note">
+            Evans was questionable with an Achilles strain and played in San Francisco's 27-12 win over the Rams, but had one catch for 18 yards (2.8 points), a season low. Kareem in my Hunt lost to Puka Bites Back 110.16 to 94.18.
+          </p>
+        </div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-status">ANKLE &amp; FINGER &middot; Played</div>
+        <div>
+          <p class="injury-player">Josh Jacobs</p>
+          <p class="injury-meta">RB &middot; GB &middot; Started by Geezers n' Beaters (Jon Hurlburt)</p>
+          <p class="injury-note">
+            Jacobs was questionable with ankle and finger injuries and played in Green Bay's 40-37 loss at Buffalo, scoring 18.1 points as Geezers n' Beaters beat White Men Can't Jump 124.94 to 107.20.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bulletin-byline">
+    The Beefland Bulletin &middot; Week 14, 2026
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">Historical results available on the Recap page.</div>
+</footer>
+
+<script>
+  document.getElementById("site-title").innerHTML =
+    "Beefland <span>Bulletin</span>";
+</script>
+</body>
+</html>
